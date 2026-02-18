@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSK 3 Lesson 4 - Dilfuza Kāng lǎo shī</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .perspective-1000 { perspective: 1000px; }
+        .transition-transform-500 { transition: transform 0.5s; }
+        [v-cloak] { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-indigo-700 text-white p-6 shadow-lg text-center">
+        <h1 class="text-3xl font-bold tracking-tight">她总是笑着跟客人说话</h1>
+        <p class="text-indigo-200 mt-1 italic text-lg font-medium">Dilfuza Kāng lǎo shī bilan xitoy tilini o'rganmiz</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="flex justify-center bg-white border-b sticky top-0 z-10 overflow-x-auto whitespace-nowrap px-4">
+        <button onclick="switchTab('home')" id="tab-home" class="tab-btn px-4 py-4 flex items-center gap-2 font-medium text-indigo-700 border-b-2 border-indigo-700">
+            <i data-lucide="home"></i> Home
+        </button>
+        <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn px-4 py-4 flex items-center gap-2 font-medium text-slate-500 border-b-2 border-transparent">
+            <i data-lucide="book-open"></i> Vocab
+        </button>
+        <button onclick="switchTab('dialogue')" id="tab-dialogue" class="tab-btn px-4 py-4 flex items-center gap-2 font-medium text-slate-500 border-b-2 border-transparent">
+            <i data-lucide="message-square"></i> Dialogues
+        </button>
+        <button onclick="switchTab('grammar')" id="tab-grammar" class="tab-btn px-4 py-4 flex items-center gap-2 font-medium text-slate-500 border-b-2 border-transparent">
+            <i data-lucide="graduation-cap"></i> Grammar
+        </button>
+        <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-4 py-4 flex items-center gap-2 font-medium text-slate-500 border-b-2 border-transparent">
+            <i data-lucide="check-circle"></i> Quiz
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow p-4 md:p-8 max-w-4xl mx-auto w-full">
+        
+        <!-- Section: Home -->
+        <section id="content-home" class="content-section space-y-6 text-center">
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-100">
+                <div class="mb-6 flex flex-col gap-2">
+                    <h2 class="text-4xl font-bold text-slate-800">Assalomu alaykum!</h2>
+                    <h2 class="text-3xl font-bold text-indigo-600">你好！</h2>
+                    <h2 class="text-2xl font-bold text-slate-600">Здравствуйте!</h2>
+                </div>
+                <div class="space-y-4 text-slate-600 text-lg leading-relaxed mb-8">
+                    <p>HSK 3 Standard Course - 4-darsga xush kelibsiz! Bugungi darsimizda biz odamlarning xislatlarini tasvirlashni va bir vaqtning o'zida bajariladigan harakatlarni o'rganamiz.</p>
+                    <p class="text-base text-indigo-800 bg-indigo-50/50 p-2 rounded">欢迎学习 HSK 3 标准教程第 4 课！在今天的课程中，我们将学习如何描述人的特征以及如何表达同时进行的动作。</p>
+                    <p class="text-base text-slate-500 italic">Добро пожаловать на 4-й урок стандартного курса HSK 3! На сегодняшнем уроке мы научимся описывать качества людей и выражать одновременно совершаемые действия.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                    <div class="bg-indigo-50 p-5 rounded-xl border border-indigo-100 shadow-sm">
+                        <h3 class="font-bold text-indigo-700 mb-2">Dars mavzusi / 课题 / Тема</h3>
+                        <ul class="space-y-1 text-sm text-slate-700">
+                            <li><strong>UZ:</strong> “U mijozlarga doim jilmayib gapiradi”</li>
+                            <li><strong>CN:</strong> 分析“她总是笑着跟客人说话”</li>
+                            <li><strong>RU:</strong> Разговор с клиентами с улыбкой.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-emerald-50 p-5 rounded-xl border border-emerald-100 shadow-sm">
+                        <h3 class="font-bold text-emerald-700 mb-2">Grammatika / 语法</h3>
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            <li>1. 又...又... (Ham... ham...)</li>
+                            <li>2. V1 + 着 + V2 (Harakat holati)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Vocab -->
+        <section id="content-vocab" class="content-section hidden space-y-6">
+            <h2 class="text-2xl font-bold text-slate-800 text-center">Yangi so'zlar</h2>
+            <div class="flex flex-col items-center justify-center min-h-[350px]">
+                <div class="w-full max-w-md h-72 perspective-1000 relative group" onclick="flipCard()">
+                    <div id="flashcard-inner" class="w-full h-full transition-transform-500 absolute preserve-3d">
+                        <!-- Front -->
+                        <div class="absolute w-full h-full bg-white rounded-3xl shadow-xl flex flex-col items-center justify-center p-8 border-2 border-indigo-100 backface-hidden">
+                            <span id="vocab-cn" class="text-5xl font-bold text-indigo-700 mb-4">比赛</span>
+                            <span id="vocab-py" class="text-2xl text-slate-500">bǐsài</span>
+                            <button onclick="event.stopPropagation(); playCurrentVocab()" class="mt-6 p-3 bg-indigo-50 text-indigo-600 rounded-full hover:bg-indigo-100 transition-colors">
+                                <i data-lucide="volume-2" id="vocab-audio-icon"></i>
+                            </button>
+                            <p class="mt-4 text-slate-400 text-xs italic">Tarjimani ko'rish uchun bosing</p>
+                        </div>
+                        <!-- Back -->
+                        <div class="absolute w-full h-full bg-indigo-600 text-white rounded-3xl shadow-xl flex flex-col items-center justify-center p-8 border-2 border-indigo-500 backface-hidden rotate-y-180">
+                            <span id="vocab-uz" class="text-3xl font-medium text-center">musobaqa, bellashuv</span>
+                            <p class="mt-8 text-indigo-200 text-sm italic">So'zni ko'rish uchun bosing</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-8 mt-8">
+                    <button onclick="prevVocab()" class="p-3 bg-white rounded-full shadow hover:bg-indigo-50 text-indigo-600 transition-colors"><i data-lucide="chevron-left"></i></button>
+                    <span id="vocab-counter" class="flex items-center font-bold text-slate-500">1 / 17</span>
+                    <button onclick="nextVocab()" class="p-3 bg-white rounded-full shadow hover:bg-indigo-50 text-indigo-600 transition-colors"><i data-lucide="chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Dialogue -->
+        <section id="content-dialogue" class="content-section hidden space-y-8 pb-10">
+            <!-- Dialogues are generated via JavaScript -->
+            <div id="dialogue-container"></div>
+        </section>
+
+        <!-- Section: Grammar -->
+        <section id="content-grammar" class="content-section hidden space-y-8">
+            <div class="bg-white p-8 rounded-2xl shadow-md border-l-4 border-indigo-600">
+                <h3 class="text-2xl font-bold text-indigo-700 mb-4">1. 又 Sifat1 + 又 Sifat2</h3>
+                <p class="text-slate-700 mb-4 leading-relaxed">Xitoy tilida odamlar yoki narsa-buyumlarning o'ziga xos jihatlarini bir paytning o'zida jamlab tasvirlashda ishlatiladi.</p>
+                <div class="bg-indigo-50 p-4 rounded-xl space-y-4">
+                    <div class="flex items-center justify-between border-b border-indigo-100 pb-2">
+                        <div>
+                            <p class="font-bold text-slate-800 text-lg">这个西瓜又大又甜。</p>
+                            <p class="text-xs text-slate-500 italic">Zhège xīguā yòu dà yòu tián.</p>
+                            <p class="text-sm text-indigo-700">Bu tarvuz ham katta, ham shirin.</p>
+                        </div>
+                        <button onclick="speak('这个西瓜又大又甜。')" class="p-2 text-indigo-600"><i data-lucide="volume-2"></i></button>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="font-bold text-slate-800 text-lg">她工作又认真又热情。</p>
+                            <p class="text-xs text-slate-500 italic">Tā gōngzuò yòu rènzhēn yòu rèqíng.</p>
+                            <p class="text-sm text-indigo-700">U ishlashda ham jiddiy, ham xushmuomala.</p>
+                        </div>
+                        <button onclick="speak('她工作又认真又热情。')" class="p-2 text-indigo-600"><i data-lucide="volume-2"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-md border-l-4 border-emerald-500">
+                <h3 class="text-2xl font-bold text-emerald-700 mb-4">2. Fe'l 1 着 + Fe'l 2</h3>
+                <p class="text-slate-700 mb-4 leading-relaxed">Bir vaqtning o'zida ikki harakat bajarilayotganini bildiradi.</p>
+                <div class="bg-emerald-50 p-4 rounded-xl">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="font-bold text-slate-800 text-lg">他们站着聊天儿。</p>
+                            <p class="text-xs text-slate-500 italic">Tāmen zhànzhe liáotiānr.</p>
+                            <p class="text-sm text-emerald-700">Ular turib (tik oyoqda) gaplashishyapti.</p>
+                        </div>
+                        <button onclick="speak('他们站着聊天儿。')" class="p-2 text-emerald-600"><i data-lucide="volume-2"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Quiz -->
+        <section id="content-quiz" class="content-section hidden">
+            <div id="quiz-box" class="bg-white p-8 rounded-2xl shadow-lg">
+                <!-- Quiz content generated via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 text-slate-500 py-6 px-4 text-center text-sm border-t border-slate-200 mt-auto">
+        <p class="font-semibold">HSK 3 Standard Course - Lesson 4</p>
+        <p class="mt-1">© 2026 Dilfuza Kāng lǎo shī (telegram@diffila)</p>
+    </footer>
+
+    <script>
+        // --- Data ---
+        const vocabulary = [
+            { cn: "比赛", py: "bǐsài", uz: "musobaqa, bellashuv" },
+            { cn: "照片", py: "zhàopiàn", uz: "rasm, surat" },
+            { cn: "年级", py: "niánjí", uz: "o'quv kursi, sinf" },
+            { cn: "又", py: "yòu", uz: "ham (teng bog'lovchi)" },
+            { cn: "聪明", py: "cōngming", uz: "aqlli, oqil, dono" },
+            { cn: "热情", py: "rèqíng", uz: "xushmuomala, mulozamatli" },
+            { cn: "努力", py: "nǔlì", uz: "tirishqoq, harakatchan" },
+            { cn: "总是", py: "zǒngshì", uz: "doimo, har doim, hamisha" },
+            { cn: "回答", py: "huídá", uz: "javob bermoq" },
+            { cn: "站", py: "zhàn", uz: "turmoq (tik turmoq)" },
+            { cn: "饿", py: "è", uz: "och qolmoq, qorni ochmoq" },
+            { cn: "超市", py: "chāoshì", uz: "supermarket" },
+            { cn: "蛋糕", py: "dàngāo", uz: "tort, keks" },
+            { cn: "年轻", py: "niánqīng", uz: "yosh, o'spirin" },
+            { cn: "认真", py: "rènzhēn", uz: "tirishqoq, jiddiy yondashmoq" },
+            { cn: "客人", py: "kèrén", uz: "mehmon" },
+            { cn: "服务员", py: "fúwùyuán", uz: "ofitsiant, xizmatchi" }
+        ];
+
+        const dialogues = [
+            {
+                title: "1. 在教室 Sinfxonada",
+                content: [
+                    { role: "小明", cn: "这是你们比赛的照片吗？", py: "Zhè shì nǐmen bǐsài de zhàopiàn ma?", uz: "Bu sizning musobaqada tushgan rasmmi?" },
+                    { role: "马可", cn: "是，这是我们比赛后照的。", py: "Shì, zhè shì wǒmen bǐsài hòu zhào de.", uz: "Ha, bu musobaqadan keyin olingan." },
+                    { role: "小明", cn: "照得不错，你们都是一个年级的吗？", py: "Zhào de búcuò, nǐmen dōu shì yí ge niánjí de ma?", uz: "Yaxshi chiqibdi, hammangiz bir kursdamisiz?" },
+                    { role: "马可", cn: "不是。那个又高又漂亮的女孩儿是二年级的。", py: "Bú shì. Nàge yòu gāo yòu piàoliang de nǚháir shì èr niánjí de.", uz: "Yo'q. Anavi ham baland, ham chiroyli qiz ikkinchi kursdan." },
+                    { role: "小明", cn: "旁边那个拿着书笑的人是谁？", py: "Pángbiān nàge názhe shū xiào de rén shì shéi?", uz: "Yonidagi qo'lida kitob bilan jilmayib turgan odam kim?" },
+                    { role: "马可", cn: "那是我！", py: "Nà shì wǒ!", uz: "U menman!" }
+                ]
+            },
+            {
+                title: "2. 在教室 Sinfxonada",
+                content: [
+                    { role: "小丽", cn: "你觉得小红怎么样？", py: "Nǐ juéde Xiǎohóng zěnmeyàng?", uz: "Siaoxun haqida nima deb o'ylaysan?" },
+                    { role: "同学", cn: "她又聪明又热情，也很努力。", py: "Tā yòu cōngming yòu rèqíng, yě hěn nǔlì.", uz: "U ham aqlli, ham xushmuomala, juda tirishqoq." },
+                    { role: "小丽", cn: "我看她总是笑着回答老师的问题。", py: "Wǒ kàn tā zǒng shì xiàozhe huídá lǎoshī de wèntí.", uz: "Men uni doim o'qituvchining savollariga jilmayib javob berayotganini ko'raman." },
+                    { role: "同学", cn: "她对每个人都笑，也常常对我笑。", py: "Tā duì měi ge rén dōu xiào, yě chángcháng duì wǒ xiào.", uz: "U hammaga kulib boqadi, menga ham tez-tez jilmayadi." },
+                    { role: "小丽", cn: "你是不是喜欢她啊？", py: "Nǐ xǐ bu xǐhuan tā a?", uz: "Uni yaxshi ko'rasanmi?" },
+                    { role: "同学", cn: "喜欢她的人太多了，你看那些拿着鲜花站在门口的，都是等她的。", py: "Xǐhuan tā de rén tài duō le, nǐ kàn nàxiē názhe xiānhuā zhàn zài ménkǒu de, dōu shì děng tā de.", uz: "Uni yaxshi ko'radiganlar juda ko'p, ana u eshik oldida gul ko'tarib turganlarning hammasi uni kutyapti." }
+                ]
+            },
+            {
+                title: "3. 在超市门口 Supermarket eshigi oldida",
+                content: [
+                    { role: "小刚", cn: "我有点儿饿了，我们进超市买点儿东西吧。", py: "Wǒ yǒudiǎnr è le, wǒmen jìn chāoshì mǎi diǎnr dōngxi ba.", uz: "Biroz qornim ochdi, supermarketga kirib biror narsa sotib olaylik." },
+                    { role: "小丽", cn: "好啊，这家超市的蛋糕又便宜又好吃，一块只要2.99元。", py: "Hǎo a, zhè jiā chāoshì de dàngāo yòu piányi yòu hǎochī, yí kuàir zhǐ yào èr diǎn jiǔ jiǔ yuán.", uz: "Yaxshi, bu supermarketning torti ham arzon, ham mazali, bir bo'lagi atigi 2.99 yuan." },
+                    { role: "小刚", cn: "我们买两块，回家吃着蛋糕看电视，怎么样？", py: "Wǒmen mǎi liǎng kuàir, huí jiā chīzhe dàngāo kàn diànshì, zěnmeyàng?", uz: "Ikki bo'lak olamiz, uyga borib tort yeb televizor ko'ramiz, qanday deysan?" },
+                    { role: "小丽", cn: "好啊，我再去买一些喝的。", py: "Hǎo a, wǒ zài qù mǎi yìxiē hē de.", uz: "Xo'p, men yana ichimliklar ham olaman." },
+                    { role: "小刚", cn: "喝着咖啡吃蛋糕，太好了！", py: "Hēzhe kāfēi chī dàngāo, tài hǎo le!", uz: "Kofe ichib tort yeyish - juda zo'r!" }
+                ]
+            },
+            {
+                title: "4. 在饭馆 Restoranda",
+                content: [
+                    { role: "经理", cn: "您好！您找谁？", py: "Nín hǎo! Nín zhǎo shéi?", uz: "Assalomu alaykum! Kimni qidiryapsiz?" },
+                    { role: "客人", cn: "你们这儿是不是有一个又年轻又漂亮的服务员？", py: "Nǐmen zhèr shì bu shì yǒu yí ge yòu niánqīng yòu piàoliang de fúwùyuán?", uz: "Sizlarda ham yosh, ham chiroyli bir ofitsiant bormi?" },
+                    { role: "经理", cn: "我们这儿年轻、漂亮的服务员有很多。", py: "Wǒmen zhèr niánqīng, piàoliang de fúwùyuán yǒu hěn duō.", uz: "Bizda yosh va chiroyli ofitsiantlar juda ko'p." },
+                    { role: "客人", cn: "她工作又认真又热情。", py: "Tā gōngzuò yòu rènzhēn yòu rèqíng.", uz: "U ishlashda ham jiddiy, ham xushmuomala." },
+                    { role: "经理", cn: "您能再说说吗？", py: "Nín néng zài shuōshuo ma?", uz: "Yana biror narsa deya olasizmi?" },
+                    { role: "客人", cn: "她总是笑着跟客人说话。", py: "Tā zǒngshì xiàozhe gēn kèrén shuōhuà.", uz: "U mijozlarga doim jilmayib gapiradi." },
+                    { role: "经理", cn: "啊，我知道了，你说的是李小美吧？", py: "À, wǒ zhīdào le, nǐ shuō de shì Lǐ Xiǎoměi ba?", uz: "A, tushundim, siz Li Siaomey haqida gapiryapsiz, shundaymi?" }
+                ]
+            }
+        ];
+
+        const quizQuestions = [
+            { q: "Choose correct meaning: 照片", options: ["Musobaqa", "Rasm", "O'quv kursi", "Tort"], correct: 1 },
+            { q: "Choose correct meaning: 热情", options: ["Aqlli", "Yosh", "Xushmuomala", "Jiddiy"], correct: 2 },
+            { q: "Choose correct meaning: 认真", options: ["Tirishqoq/Jiddiy", "Baland", "Chiroyli", "Doimo"], correct: 0 },
+            { q: "Complete: 这个西瓜又大又___。", options: ["笑", "甜", "回答", "站"], correct: 1 },
+            { q: "Translate: U mijozlarga doim jilmayib gapiradi.", options: ["她总是笑着跟客人说话", "她总是坐着看电视", "她喜欢吃着苹果写作业", "她又年轻又漂亮"], correct: 0 },
+            { q: "Choose correct structure: Ham arzon, ham mazali", options: ["又便宜又好吃", "又高又漂亮", "又聪明又热情", "又黑又冷"], correct: 0 },
+            { q: "Complete: 弟弟___苹果写作业。", options: ["笑", "在", "着", "吃着"], correct: 3 },
+            { q: "Meaning of '总是'?", options: ["Ba'zan", "Tez-tez", "Doimo", "Hech qachon"], correct: 2 },
+            { q: "Which word means 'to answer'?", options: ["回答", "要求", "解决", "知道"], correct: 0 },
+            { q: "What is 'Supermarket' in Chinese?", options: ["饭馆", "教室", "超市", "门口"], correct: 2 },
+            { q: "Complete: 他做饭做得又快又___。", options: ["好", "饿", "照片", "站"], correct: 0 },
+            { q: "Translate: 'Qo'lida kitob bilan jilmayib turgan odam'", options: ["穿着衣服笑的人", "拿着书笑的人", "吃着蛋糕笑的人", "坐着看书的人"], correct: 1 },
+            { q: "Which one means 'Hungry'?", options: ["冷", "黑", "饿", "甜"], correct: 2 },
+            { q: "What is 'Niánjí'?", options: ["Yosh", "Sinf/Kurs", "Ism", "Kiyim"], correct: 1 },
+            { q: "Structure check: V1 + 着 + V2 means?", options: ["V1 done after V2", "V1 is the state of V2", "V1 or V2", "V1 because of V2"], correct: 1 }
+        ];
+
+        // --- State Management ---
+        let currentVocabIndex = 0;
+        let isCardFlipped = false;
+        let quizStep = 0;
+        let quizScore = 0;
+        let selectedAnswerIdx = null;
+        let ttsLoadingText = null;
+        const apiKey = "";
+
+        // --- Audio Utility ---
+        function pcmToWav(pcmBase64, sampleRate = 24000) {
+            const byteCharacters = atob(pcmBase64);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) { byteNumbers[i] = byteCharacters.charCodeAt(i); }
+            const pcmData = new Uint8Array(byteNumbers);
+            const buffer = new ArrayBuffer(44 + pcmData.length);
+            const view = new DataView(buffer);
+            view.setUint32(0, 0x52494646, false);
+            view.setUint32(4, 36 + pcmData.length, true);
+            view.setUint32(8, 0x57415645, false);
+            view.setUint32(12, 0x666d7420, false);
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            view.setUint32(36, 0x64617461, false);
+            view.setUint32(40, pcmData.length, true);
+            for (let i = 0; i < pcmData.length; i++) { view.setUint8(44 + i, pcmData[i]); }
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        async function speak(text) {
+            if (ttsLoadingText) return;
+            ttsLoadingText = text;
+            const payload = {
+                contents: [{ parts: [{ text: `Say naturally in Chinese: ${text}` }] }],
+                generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } } },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error();
+                const result = await response.json();
+                const audioData = result.candidates[0].content.parts[0].inlineData.data;
+                const wavBlob = pcmToWav(audioData);
+                const audioUrl = URL.createObjectURL(wavBlob);
+                const audio = new Audio(audioUrl);
+                audio.onended = () => { URL.revokeObjectURL(audioUrl); ttsLoadingText = null; };
+                audio.play();
+            } catch (e) { ttsLoadingText = null; }
+        }
+
+        // --- UI Logic ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-indigo-700', 'border-indigo-700');
+                btn.classList.add('text-slate-500', 'border-transparent');
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.add('text-indigo-700', 'border-indigo-700');
+            activeBtn.classList.remove('text-slate-500', 'border-transparent');
+            if (tabId === 'quiz') renderQuiz();
+        }
+
+        // Vocab Logic
+        function updateVocabUI() {
+            const item = vocabulary[currentVocabIndex];
+            document.getElementById('vocab-cn').innerText = item.cn;
+            document.getElementById('vocab-py').innerText = item.py;
+            document.getElementById('vocab-uz').innerText = item.uz;
+            document.getElementById('vocab-counter').innerText = `${currentVocabIndex + 1} / ${vocabulary.length}`;
+            isCardFlipped = false;
+            document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+        }
+
+        function flipCard() {
+            isCardFlipped = !isCardFlipped;
+            document.getElementById('flashcard-inner').classList.toggle('rotate-y-180', isCardFlipped);
+        }
+
+        function nextVocab() { currentVocabIndex = (currentVocabIndex + 1) % vocabulary.length; updateVocabUI(); }
+        function prevVocab() { currentVocabIndex = (currentVocabIndex - 1 + vocabulary.length) % vocabulary.length; updateVocabUI(); }
+        function playCurrentVocab() { speak(vocabulary[currentVocabIndex].cn); }
+
+        // Dialogue Logic
+        function getRoleColor(role) {
+            const colors = { "小明": "text-blue-600", "马可": "text-orange-600", "小丽": "text-pink-600", "同学": "text-emerald-600", "小刚": "text-cyan-600", "经理": "text-purple-600", "客人": "text-amber-700" };
+            return colors[role] || "text-indigo-700";
+        }
+
+        function renderDialogues() {
+            const container = document.getElementById('dialogue-container');
+            container.innerHTML = dialogues.map(d => `
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-slate-100 mb-8">
+                    <div class="bg-slate-100 p-4 font-bold text-slate-700 border-b flex items-center gap-2"><i data-lucide="message-square" class="w-4 h-4 text-indigo-600"></i> ${d.title}</div>
+                    <div class="p-6 space-y-6">
+                        ${d.content.map(line => `
+                            <div class="flex flex-col gap-1 group">
+                                <div class="flex items-start gap-3">
+                                    <span class="font-bold min-w-[70px] pt-1 text-right pr-2 ${getRoleColor(line.role)}">${line.role}:</span>
+                                    <div class="flex-grow flex items-center gap-2">
+                                        <p class="text-xl text-slate-800">${line.cn}</p>
+                                        <button onclick="speak('${line.cn}')" class="p-1 text-slate-400 hover:text-indigo-600 opacity-40 group-hover:opacity-100"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                                    </div>
+                                </div>
+                                <div class="ml-[82px] border-l-2 border-slate-50 pl-3">
+                                    <p class="text-sm text-slate-400 italic font-light">${line.py}</p>
+                                    <p class="text-sm text-emerald-700 mt-1">${line.uz}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Quiz Logic
+        function renderQuiz() {
+            const quizBox = document.getElementById('quiz-box');
+            if (quizStep >= quizQuestions.length) {
+                quizBox.innerHTML = `
+                    <div class="text-center py-10 space-y-6">
+                        <div class="inline-block p-4 bg-indigo-100 rounded-full mb-4"><i data-lucide="check-circle" class="w-16 h-16 text-indigo-600"></i></div>
+                        <h2 class="text-3xl font-bold text-slate-800">Test Yakunlandi!</h2>
+                        <p class="text-6xl font-black text-indigo-700">${quizScore} / ${quizQuestions.length}</p>
+                        <p class="text-slate-500 text-lg">${quizScore > 12 ? "Ajoyib natija! Barakalla!" : quizScore > 8 ? "Yaxshi natija." : "Yana ozroq o'qish kerak."}</p>
+                        <button onclick="resetQuiz()" class="mt-8 px-8 py-3 bg-indigo-600 text-white rounded-full font-bold shadow-lg hover:bg-indigo-700 flex items-center justify-center gap-2 mx-auto"><i data-lucide="rotate-ccw" class="w-5 h-5"></i> Qayta urinish</button>
+                    </div>
+                `;
+            } else {
+                const q = quizQuestions[quizStep];
+                quizBox.innerHTML = `
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-indigo-600 font-bold uppercase tracking-widest text-xs">Savol ${quizStep + 1} / ${quizQuestions.length}</span>
+                            <div class="w-48 h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-indigo-600" style="width: ${((quizStep + 1) / quizQuestions.length) * 100}%"></div>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-8">${q.q}</h3>
+                        <div class="grid grid-cols-1 gap-4">
+                            ${q.options.map((opt, i) => `
+                                <button onclick="handleAnswer(${i})" class="quiz-opt-btn p-4 text-left rounded-xl border-2 font-medium bg-white border-slate-100 hover:border-indigo-200 hover:bg-slate-50 transition-all">${opt}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        function handleAnswer(idx) {
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+            const correctIdx = quizQuestions[quizStep].correct;
+            btns.forEach(b => b.disabled = true);
+            if (idx === correctIdx) {
+                btns[idx].classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-700');
+                quizScore++;
+            } else {
+                btns[idx].classList.add('bg-red-50', 'border-red-500', 'text-red-700');
+                btns[correctIdx].classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-700');
+            }
+            setTimeout(() => { quizStep++; renderQuiz(); }, 1200);
+        }
+
+        function resetQuiz() { quizStep = 0; quizScore = 0; renderQuiz(); }
+
+        // Initial Load
+        window.onload = () => {
+            lucide.createIcons();
+            updateVocabUI();
+            renderDialogues();
+        };
+    </script>
+</body>
+</html>
